@@ -1,0 +1,41 @@
+﻿#include <iostream> 
+#include <iomanip> 
+#include <cmath> 
+
+using namespace std;
+int main()
+{
+    double x, a, b, c, xp, xk, dx, F;
+
+    cout << "a = "; cin >> a;
+    cout << "b = "; cin >> b;
+    cout << "c = "; cin >> c;
+    cout << "xp = "; cin >> xp;
+    cout << "xk ="; cin >> xk;
+    cout << "dx ="; cin >> dx;
+    
+    cout << fixed;
+    cout << "_______" << endl;
+    cout << "|" << setw(5) << "  x  " << "|" << endl;
+        
+    cout << "-------" << endl;
+
+    x = xp;
+    while (x <= xk)
+    {
+        if (a < 0 && x != 0)
+            F = a * (x * x) + (b * b) * x;
+        else
+            if (a > 0 && x == 0)
+                F = x - (a / (x - c));
+            else
+                F = 1 + (x / c);
+        cout << "|" << setw(5) << setprecision(2) << F
+            << "|" << endl;
+        x += dx;
+    }
+
+    cout << "-------" << endl;
+
+    return 0;
+}
